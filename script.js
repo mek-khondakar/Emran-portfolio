@@ -17,43 +17,12 @@ themeToggle.addEventListener("click", () => {
 });
 
 /* ---------- typed role text ---------- */
-new Typed(".typed", {
-  strings: ["Web Developer", "[Your other role]", "[Add a title]"],
-  typeSpeed: 65,
-  backSpeed: 40,
-  backDelay: 1800,
-  loop: true,
-});
-
-/* ---------- animated stat counters ---------- */
-function animateCount(el, target, duration = 1200) {
-  let start = 0;
-  const step = Math.max(target / (duration / 16), 1);
-  const tick = () => {
-    start += step;
-    if (start >= target) {
-      el.textContent = String(target).padStart(2, "0");
-      return;
-    }
-    el.textContent = String(Math.floor(start)).padStart(2, "0");
-    requestAnimationFrame(tick);
-  };
-  tick();
+if (typeof Typed === "function") {
+  new Typed(".typed", { strings: ["CSE Student", "Web Developer", "Customer Support"], typeSpeed: 65, backSpeed: 40, backDelay: 1800, loop: true });
 }
-const statProjects = document.getElementById("statProjects");
-const statYears = document.getElementById("statYears");
-const statObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      animateCount(statProjects, 12);
-      animateCount(statYears, 2);
-      statObserver.disconnect();
-    }
-  });
-});
-statObserver.observe(document.querySelector(".hero-visual"));
 
 /* ---------- scroll reveal ---------- */
+if (typeof ScrollReveal === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const sr = ScrollReveal({ distance: "40px", duration: 900, reset: false, easing: "ease" });
 sr.reveal(".hero-copy", { origin: "left", delay: 100 });
 sr.reveal(".hero-visual", { origin: "right", delay: 200 });
@@ -65,6 +34,7 @@ sr.reveal(".project-card", { interval: 120, origin: "bottom" });
 sr.reveal(".testimonial-card", { interval: 150 });
 sr.reveal(".contact-info-panel", { origin: "left" });
 sr.reveal(".contact-form", { origin: "right" });
+}
 
 /* ---------- active nav link on scroll ---------- */
 const sections = document.querySelectorAll("main section[id]");
@@ -85,3 +55,13 @@ window.addEventListener("scroll", () => {
 
 /* ---------- footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- email draft ---------- */
+const contactForm = document.getElementById("contactForm");
+if (contactForm) contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fields = new FormData(contactForm);
+  const subject = encodeURIComponent(String(fields.get("subject") || ""));
+  const message = encodeURIComponent("Name: " + fields.get("name") + "\nEmail: " + fields.get("email") + "\n\n" + fields.get("message"));
+  window.location.href = "mailto:mek.emran20@gmail.com?subject=" + subject + "&body=" + message;
+});
