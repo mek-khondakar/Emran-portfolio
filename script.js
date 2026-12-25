@@ -24,15 +24,17 @@ if (typeof Typed === "function") {
 /* ---------- scroll reveal ---------- */
 if (typeof ScrollReveal === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const sr = ScrollReveal({ distance: "40px", duration: 900, reset: false, easing: "ease" });
-sr.reveal(".hero-copy", { origin: "left", delay: 100 });
-sr.reveal(".hero-visual", { origin: "right", delay: 200 });
-sr.reveal(".about-photo", { origin: "left" });
-sr.reveal(".about-copy", { origin: "right" });
+const narrowScreen = window.matchMedia("(max-width: 1150px)").matches;
+const revealOrigin = side => narrowScreen ? "bottom" : side;
+sr.reveal(".hero-copy", { origin: revealOrigin("left"), delay: 100 });
+sr.reveal(".hero-visual", { origin: revealOrigin("right"), delay: 200 });
+sr.reveal(".about-photo", { origin: revealOrigin("left") });
+sr.reveal(".about-copy", { origin: revealOrigin("right") });
 sr.reveal(".skill-group", { interval: 120 });
-sr.reveal(".timeline-item", { interval: 150, origin: "left" });
+sr.reveal(".timeline-item", { interval: 150, origin: revealOrigin("left") });
 sr.reveal(".testimonial-card", { interval: 150 });
-sr.reveal(".contact-info-panel", { origin: "left" });
-sr.reveal(".contact-form", { origin: "right" });
+sr.reveal(".contact-info-panel", { origin: revealOrigin("left") });
+sr.reveal(".contact-form", { origin: revealOrigin("right") });
 }
 
 /* ---------- active nav link on scroll ---------- */

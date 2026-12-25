@@ -582,7 +582,7 @@ footer{
   .project-grid{grid-template-columns:1fr 1fr;}
   .testimonial-grid{grid-template-columns:1fr;}
 }
-@media (max-width:760px){
+@media (max-width:900px){
   .nav-links{
     position:fixed;
     top:78px;left:0;right:0;
@@ -596,6 +596,8 @@ footer{
   }
   .nav-links.open{transform:translateY(0);}
   .menu-btn{display:flex;}
+}
+@media (max-width:760px){
   .about-facts{grid-template-columns:1fr;}
   .project-grid{grid-template-columns:1fr;}
   .form-row{flex-direction:column;}
@@ -656,6 +658,8 @@ footer{
   .code-body{padding:12px 13px;font-size:clamp(11px,3.25vw,12px);line-height:1.65;}
   .stat-chip strong{font-size:23px;}
   .about-photo{max-width:380px;}
+  .timeline{margin-inline-start:8px;}
+  .hero-copy,.about-copy,.contact-info-panel,.contact-form{min-width:0;overflow-wrap:anywhere;}
   .project-grid{grid-template-columns:minmax(0,1fr);gap:13px;}
   .project-thumb{height:82px;font-size:26px;}
   .project-body{padding:14px;}
