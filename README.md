@@ -4,6 +4,12 @@
 
 A personal portfolio presenting my education, skills, web development journey, projects and professional contact links.
 
+## Desktop preview
+
+![Desktop screenshot of the live portfolio](docs/desktop-preview.jpg)
+
+*Captured from the live site in a desktop browser.*
+
 ## Featured projects
 
 | Project | Description | Live demo | Source |
