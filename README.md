@@ -14,9 +14,12 @@ A personal portfolio presenting my education, skills, web development journey, p
 
 | Project | Description | Live demo | Source |
 | --- | --- | --- | --- |
-| Chayer Mor (Cashfolio) | Small-business accounting and cashflow tracker | [Open demo](https://mek-khondakar.github.io/Emran-portfolio/apps/chayer-mor/) | [Repository](https://github.com/mek-khondakar/cashfolio) |
-| My Money Tracker | Student budgeting, daily expenses and personal finances | [Open demo](https://mek-khondakar.github.io/Emran-portfolio/apps/my-money-tracker/) | [Repository](https://github.com/mek-khondakar/-wallet-tracker) |
-| Web Development Practice | Early HTML and CSS exercises | — | [Repository](https://github.com/mek-khondakar/Web-development-repo) |
+| Chayer Mor (Cashfolio) | Small-business accounting and cashflow tracker | [Open demo](https://mek-khondakar.github.io/cashfolio/) | [Repository](https://github.com/mek-khondakar/cashfolio) |
+| My Money Tracker | Student budgeting, daily expenses and personal finances | [Open demo](https://mek-khondakar.github.io/wallet-tracker/) | [Repository](https://github.com/mek-khondakar/wallet-tracker) |
+| Web Development Practice | Early HTML and CSS exercises | [Open demo](https://mek-khondakar.github.io/web-development-practice/) | [Repository](https://github.com/mek-khondakar/web-development-practice) |
+| Emergency Directory | Simulated JavaScript coursework | [Open demo](https://mek-khondakar.github.io/emergency-directory-demo/) | [Repository](https://github.com/mek-khondakar/emergency-directory-demo) |
+| Flower Shop | Responsive storefront coursework | [Open demo](https://mek-khondakar.github.io/flower-shop-website/) | [Repository](https://github.com/mek-khondakar/flower-shop-website) |
+| Dark Landing Page | Responsive landing-page coursework | [Open demo](https://mek-khondakar.github.io/dark-landing-page/) | [Repository](https://github.com/mek-khondakar/dark-landing-page) |
 
 Both finance demos provide Bengali and English interfaces and responsive layouts. Please use sample data: the apps store entries locally in the browser.
 
