@@ -56,12 +56,4 @@ window.addEventListener("scroll", () => {
 /* ---------- footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ---------- email draft ---------- */
-const contactForm = document.getElementById("contactForm");
-if (contactForm) contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const fields = new FormData(contactForm);
-  const subject = encodeURIComponent(String(fields.get("subject") || ""));
-  const message = encodeURIComponent("Name: " + fields.get("name") + "\nEmail: " + fields.get("email") + "\n\n" + fields.get("message"));
-  window.location.href = "mailto:mek.emran20@gmail.com?subject=" + subject + "&body=" + message;
-});
+/* Contact form uses a native POST to FormSubmit; no mailto interception. */

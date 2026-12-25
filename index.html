@@ -331,15 +331,20 @@ goals."
       </div>
     </div>
 
-    <form class="contact-form" id="contactForm">
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/mek.emran20@gmail.com" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_next" value="https://mek-khondakar.github.io/Emran-portfolio/contact-success.html">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_url" value="https://mek-khondakar.github.io/Emran-portfolio/#contact">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div class="form-row">
-        <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-        <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
+        <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="120" required>
+        <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required>
       </div>
-      <input type="text" name="subject" placeholder="Subject" aria-label="Subject" required>
-      <textarea name="message" placeholder="Tell me about your project..." aria-label="Your message" required></textarea>
-      <p style="font-size:13px;color:var(--text-dim)">Opens a draft in your email app; no message is sent automatically.</p>
-      <button type="submit" class="btn btn-solid">Open email draft <i class="fa-solid fa-paper-plane"></i></button>
+      <input type="text" name="_subject" placeholder="Subject" aria-label="Subject" maxlength="150" required>
+      <textarea name="message" placeholder="Tell me about your project..." aria-label="Your message" maxlength="5000" required></textarea>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.55">Your message is submitted via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FormSubmit</a> (which may retain submissions for up to 30 days). Please avoid sharing sensitive information. A spam check may appear before submission.</p>
+      <button type="submit" class="btn btn-solid">Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      <p style="font-size:13px;color:var(--text-dim)">Having trouble? <a href="mailto:mek.emran20@gmail.com" style="text-decoration:underline;color:var(--accent)">Email me directly</a>.</p>
     </form>
   </div>
 </section>
@@ -365,6 +370,6 @@ goals."
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.min.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=contact-1"></script>
 </body>
 </html>

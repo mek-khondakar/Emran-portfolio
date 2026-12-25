@@ -41,4 +41,4 @@ HTML, CSS, JavaScript, browser LocalStorage and GitHub Pages.
 
 ## Contact
 
-Use the social and professional links listed on the [portfolio contact section](https://mek-khondakar.github.io/Emran-portfolio/#contact).
+Use the social and professional links listed on the [portfolio contact section](https://mek-khondakar.github.io/Emran-portfolio/#contact), or submit the contact form. It uses a native HTTPS POST to FormSubmit with spam protection enabled, the visitor's email for Reply-To, and their subject as the email subject. The confirmation page does not prove inbox delivery. The mailbox owner must activate the endpoint using the first confirmation email and verify receipt of a subsequent test submission. FormSubmit may retain submitted messages for up to 30 days; see its [documentation](https://formsubmit.co/documentation).
