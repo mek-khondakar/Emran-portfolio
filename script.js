@@ -30,7 +30,6 @@ sr.reveal(".about-photo", { origin: "left" });
 sr.reveal(".about-copy", { origin: "right" });
 sr.reveal(".skill-group", { interval: 120 });
 sr.reveal(".timeline-item", { interval: 150, origin: "left" });
-sr.reveal(".project-card", { interval: 120, origin: "bottom" });
 sr.reveal(".testimonial-card", { interval: 150 });
 sr.reveal(".contact-info-panel", { origin: "left" });
 sr.reveal(".contact-form", { origin: "right" });

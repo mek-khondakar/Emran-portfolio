@@ -6,7 +6,7 @@
 <title>MD. Emran Khondakar — CSE Student &amp; Web Developer</title>
 <meta name="description" content="Portfolio of MD. Emran Khondakar, a Computer Science and Engineering student at Uttara University, web development learner and creator of Chayer Mor.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=layout-2">
 </head>
 <body>
 
@@ -65,7 +65,7 @@ team goals.
 
   <div class="hero-visual">
     <div class="photo-frame">
-      <img src="Emran.jpg" alt="MD. Emran Khondakar">
+      <img src="Emran.jpg" alt="MD. Emran Khondakar" width="1080" height="1372" fetchpriority="high">
     </div>
 
     <div class="code-card">
@@ -97,7 +97,7 @@ team goals.
   <p class="section-eyebrow">  About</p>
   <div class="about-grid">
     <div class="about-photo">
-      <img src="mek.jpg" alt="MD. Emran Khondakar portrait">
+      <img src="mek.jpg" alt="MD. Emran Khondakar seated in a chair" width="3000" height="4000" loading="lazy" decoding="async">
       <div class="about-photo-tag">Based in <span>Dhaka-Bangladesh</span></div>
     </div>
 
@@ -191,17 +191,17 @@ goals."
 </section>
 
 <!-- ================= PROJECTS ================= -->
-<section class="section container" id="projects">
+<section class="section container" id="projects" data-project-disclosure>
   <p class="section-eyebrow">Projects</p>
   <h2 class="section-title">Selected work.</h2>
-  <div class="project-grid">
+  <div class="project-grid" id="projectGrid">
     <article class="project-card">
       <div class="project-thumb"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
       <div class="project-body">
         <h3>Chayer Mor — Business Management App</h3>
         <p>A Bengali and English accounting application I developed for my own tea and food stall, to manage everyday business transactions and financial records in one place.</p>
         <div class="chip-row small"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">LocalStorage</span></div>
-        <details style="margin-top:16px;line-height:1.6;font-size:14px">
+        <details class="project-details">
           <summary style="cursor:pointer;color:var(--accent);font-weight:600">Explore project features</summary>
           <ul style="padding-left:18px;margin-top:10px;color:var(--text-dim)">
             <li>Daily sales, expenses and financial overview</li>
@@ -212,7 +212,7 @@ goals."
             <li>Bilingual interface and local browser storage</li>
           </ul>
         </details>
-        <p style="margin-top:14px;margin-bottom:0">Responsive interactive demo with empty local records; no private business data is included.</p>
+        <p class="project-note">Responsive interactive demo with empty local records; no private business data is included.</p>
         <div class="project-links" style="flex-wrap:wrap"><a href="https://mek-khondakar.github.io/cashfolio/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><a href="https://github.com/mek-khondakar/cashfolio" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
       </div>
     </article>
@@ -222,7 +222,7 @@ goals."
         <h3>My Money Tracker — Personal Finance App</h3>
         <p>A bilingual personal finance application I developed as a university student to track my day-to-day expenses, money received, education expenses, savings and monthly budget.</p>
         <div class="chip-row small"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">LocalStorage</span></div>
-        <details style="margin-top:16px;line-height:1.6;font-size:14px">
+        <details class="project-details">
           <summary style="cursor:pointer;color:var(--accent);font-weight:600">Explore project features</summary>
           <ul style="padding-left:18px;margin-top:10px;color:var(--text-dim)">
             <li>Income, daily expenses and category filters</li>
@@ -234,7 +234,7 @@ goals."
             <li>Responsive interface for mobile, tablet and desktop</li>
           </ul>
         </details>
-        <p style="margin-top:14px;margin-bottom:0">Interactive demo with empty browser-local records; no personal transactions are included.</p>
+        <p class="project-note">Interactive demo with empty browser-local records; no personal transactions are included.</p>
         <div class="project-links" style="flex-wrap:wrap"><a href="https://mek-khondakar.github.io/wallet-tracker/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><a href="https://github.com/mek-khondakar/wallet-tracker" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
       </div>
     </article>
@@ -283,6 +283,12 @@ goals."
         <div class="project-links"><a href="https://mek-khondakar.github.io/dark-landing-page/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a><a href="https://github.com/mek-khondakar/dark-landing-page" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></div>
       </div>
     </article>
+  </div>
+  <div class="project-controls">
+    <button class="btn btn-outline project-toggle" type="button" aria-controls="projectGrid" aria-expanded="false" hidden>
+      <span class="project-toggle-label">Show more projects</span>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
   </div>
 </section>
 
@@ -370,6 +376,7 @@ goals."
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.min.js"></script>
-<script src="script.js?v=contact-1"></script>
+<script src="script.js?v=layout-2"></script>
+<script src="project-disclosure.js?v=1"></script>
 </body>
 </html>

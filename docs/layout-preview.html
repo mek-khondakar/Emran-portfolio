@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow"><title>Portfolio layout checks</title>
+<link rel="stylesheet" href="../style.css?v=layout-2">
+<style>
+.qa{max-width:1450px;margin:auto;padding:24px}.qa h1{font-size:clamp(25px,4vw,36px);margin:12px 0 6px}.qa p{color:var(--text-dim);line-height:1.55;margin-bottom:16px}.qa-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:18px 0}.qa-tools label{display:grid;gap:6px;color:var(--text-dim);font-size:13px}.qa-tools select{font:inherit;padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:var(--bg-alt);color:var(--text)}.qa-window{width:100%;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--bg-alt)}.qa-window iframe{display:block;border:0;height:820px;background:var(--bg);margin-inline:auto}.qa output{display:block;line-height:1.5;font-size:13px;margin:10px 0;color:var(--accent);overflow-wrap:anywhere}.qa-fixture{margin-top:40px;border-top:1px solid var(--border);padding-top:24px}.qa-fixture .project-thumb{height:64px}.qa-fixture .project-body{text-align:center}.qa-fixture h2{margin-bottom:8px}.qa-back{color:var(--accent);text-decoration:underline}
+</style></head>
+<body><main class="qa">
+<a class="qa-back" href="../">Back to portfolio</a>
+<h1>Portfolio responsive preview</h1>
+<p>Check the published portfolio at selected browser widths. This page is a developer test; the numbered test cards below are not part of the portfolio.</p>
+<div class="qa-tools">
+<label for="viewport">Viewport width<select id="viewport"><option value="320">320 px — Small phone</option><option value="390" selected>390 px — Phone</option><option value="768">768 px — Tablet</option><option value="1024">1024 px — Small desktop</option><option value="1348">1348 px — Desktop</option></select></label>
+<label for="section">Section<select id="section"><option value="home">Home</option><option value="about">About</option><option value="projects">Projects</option><option value="contact">Contact</option></select></label>
+</div>
+<output id="layout-result" aria-live="polite">Loading preview…</output>
+<div class="qa-window" id="preview"></div>
+<section class="qa-fixture" data-project-disclosure>
+<h2>Project disclosure test — 11 sample cards</h2><p>Only four test cards should appear initially. Expand to view eleven and collapse back to four. This tests exactly the same component used on the main site.</p>
+<div class="project-grid" id="test-project-grid"></div>
+<div class="project-controls"><button type="button" class="btn btn-outline project-toggle" aria-controls="test-project-grid" aria-expanded="false" hidden><span class="project-toggle-label">Show more projects</span></button></div>
+<output id="fixture-result" aria-live="polite"></output>
+</section>
+</main>
+<script>
+const grid=document.querySelector('#test-project-grid');
+for(let i=1;i<=11;i++){const card=document.createElement('article');card.className='project-card';const thumb=document.createElement('div');thumb.className='project-thumb';thumb.textContent=String(i).padStart(2,'0');const body=document.createElement('div');body.className='project-body';const h=document.createElement('h3');h.textContent='Test card '+i;body.append(h);card.append(thumb,body);grid.append(card);}
+const count=()=>{const n=[...grid.children].filter(c=>!c.hidden).length;document.querySelector('#fixture-result').textContent=n+' of 11 sample cards visible.';};
+new MutationObserver(count).observe(grid,{subtree:true,attributes:true,attributeFilter:['hidden']});count();
+const widthSelect=document.querySelector('#viewport'),sectionSelect=document.querySelector('#section'),result=document.querySelector('#layout-result'),preview=document.querySelector('#preview');
+function renderPreview(){
+ const w=Number(widthSelect.value), s=sectionSelect.value, f=document.createElement('iframe');
+ f.title=w+' pixel portfolio preview';f.width=String(w);
+ result.textContent='Loading preview…';preview.replaceChildren();
+ f.addEventListener('load',()=>{
+  try {const d=f.contentDocument;if(!d||d.URL==='about:blank'||!d.querySelector('#home'))return;
+   const check=()=>{
+    const win=f.contentWindow, vp=d.documentElement.clientWidth, docWidth=d.documentElement.scrollWidth;
+    const selectors=['.photo-frame','.code-card','.about-photo img','.project-grid'];const [photo,code,about,projects]=selectors.map(sel=>d.querySelector(sel));
+    if(!photo||!code||!about||!projects){result.textContent='Preview not ready.';return;}
+    const p=photo.getBoundingClientRect(),c=code.getBoundingClientRect(),a=about.getBoundingClientRect(),g=projects.getBoundingClientRect();
+    const overlap=Math.max(0,Math.min(p.right,c.right)-Math.max(p.left,c.left))*Math.max(0,Math.min(p.bottom,c.bottom)-Math.max(p.top,c.top));
+    const noOverlap=win.innerWidth<=980?overlap<1&&c.top>=p.bottom-1:true;
+    const aboutRatio=a.width/a.height, fullPortrait=Math.abs(aboutRatio-.75)<.015&&win.getComputedStyle(about).objectFit==='contain';
+    const count=projects.querySelectorAll('.project-card:not([hidden])').length;
+    const columns=win.getComputedStyle(projects).gridTemplateColumns.trim().split(/\s+/).length;
+    const fits=docWidth<=vp+2&&g.left>=-2&&g.right<=vp+2;
+    const form=d.querySelector('#contactForm'),mail=form&&form.getAttribute('method')?.toUpperCase()==='POST'&&form.getAttribute('action')?.startsWith('https://formsubmit.co/');
+    const ok=noOverlap&&fullPortrait&&fits&&mail;
+    result.textContent=(ok?'PASS':'CHECK')+' — viewport '+vp+' px; '+(win.innerWidth<=980?(noOverlap?'photo and code separated':'photo/code overlap'):'desktop composition')+'; seated portrait '+(fullPortrait?'full 3:4 image':'needs adjustment')+'; '+count+' visible projects, '+columns+' columns; '+(fits?'fits page width':'overflow detected')+'; '+(mail?'contact form intact':'contact form check needed')+'.';
+   };
+   check();d.querySelectorAll('img').forEach(img=>img.addEventListener('load',check,{once:true}));if('ResizeObserver'in window){const obs=new ResizeObserver(check);obs.observe(d.documentElement);obs.observe(d.querySelector('#home'));obs.observe(d.querySelector('#about'));obs.observe(d.querySelector('#projects'));}
+  }catch(e){result.textContent='Unable to inspect the live preview.';}
+ });
+ f.src='../?layout-preview='+Date.now()+'#'+s;preview.append(f);
+}
+widthSelect.addEventListener('change',renderPreview);sectionSelect.addEventListener('change',renderPreview);renderPreview();
+</script>
+<script src="../project-disclosure.js?v=1"></script></body></html>
