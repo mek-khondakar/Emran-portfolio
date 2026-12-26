@@ -574,7 +574,7 @@ footer{
 .footer-copy{font-size:12.5px;color:var(--text-dim);}
 
 /* ============ RESPONSIVE ============ */
-@media (max-width:980px){
+@media (max-width:900px){
   .hero{grid-template-columns:1fr;text-align:left;padding-top:130px;}
   .hero-visual{margin-top:60px;min-height:460px;}
   .about-grid,.contact-grid{grid-template-columns:1fr;}
@@ -637,9 +637,24 @@ footer{
 .project-revealed{animation:project-enter .46s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:var(--project-delay,0ms);}
 @keyframes project-enter{from{opacity:0;transform:translateY(18px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
 
+/* Keep the desktop header and hero in the same responsive mode.
+   Compact desktop viewports (including many mobile desktop-site modes)
+   retain two hero columns, with a non-overlapping visual column. */
+@media (min-width:901px) and (max-width:1150px){
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;}
+  .hero-copy{min-width:0;}
+  .hero-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;min-height:0;}
+  .photo-frame{grid-column:1/-1;justify-self:center;width:min(100%,280px);height:auto;aspect-ratio:1080/1372;}
+  .photo-frame img{object-fit:contain;}
+  .code-card{position:static;grid-column:1/-1;width:100%;animation:none;}
+  .code-body{overflow-wrap:anywhere;}
+  .stat-chip{position:static;min-width:0;padding:12px 10px;}
+  .about-grid,.contact-grid{gap:32px;}
+}
 /* Tablet and mobile: the image, code card and stats occupy separate grid rows. */
 @media(max-width:1150px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-@media(max-width:980px){
+@media(max-width:980px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:900px){
   .hero{min-height:0;gap:30px;padding-top:118px;padding-bottom:45px;}
   .hero-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;justify-content:center;gap:14px;width:min(100%,440px);min-height:0;margin:0 auto;}
   .photo-frame{grid-column:1/-1;justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:1080/1372;}
