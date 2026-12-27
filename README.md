@@ -16,6 +16,10 @@ A personal portfolio presenting my education, skills, web development journey, p
 | --- | --- | --- | --- |
 | Chayer Mor (Cashfolio) | Small-business accounting and cashflow tracker | [Open demo](https://mek-khondakar.github.io/cashfolio/) | [Repository](https://github.com/mek-khondakar/cashfolio) |
 | My Money Tracker | Student budgeting, daily expenses and personal finances | [Open demo](https://mek-khondakar.github.io/wallet-tracker/) | [Repository](https://github.com/mek-khondakar/wallet-tracker) |
+| Gradefolio | Credit-weighted GPA and CGPA with semester history and CSV export | [Open demo](https://mek-khondakar.github.io/cgpa-calculator/) | [Repository](https://github.com/mek-khondakar/cgpa-calculator) |
+| AlgoLab | Step-by-step sorting, binary search, stacks and queues | [Open demo](https://mek-khondakar.github.io/algorithm-visualizer/) | [Repository](https://github.com/mek-khondakar/algorithm-visualizer) |
+| Messmate | Shared meal costs and monthly balances in Bangladeshi taka | [Open demo](https://mek-khondakar.github.io/bachelor-mess-manager/) | [Repository](https://github.com/mek-khondakar/bachelor-mess-manager) |
+| Campus Desk | Assignments, class schedules, exams and course attendance | [Open demo](https://mek-khondakar.github.io/university-student-manager/) | [Repository](https://github.com/mek-khondakar/university-student-manager) |
 | Web Development Practice | Early HTML and CSS exercises | [Open demo](https://mek-khondakar.github.io/web-development-practice/) | [Repository](https://github.com/mek-khondakar/web-development-practice) |
 | Emergency Directory | Simulated JavaScript coursework | [Open demo](https://mek-khondakar.github.io/emergency-directory-demo/) | [Repository](https://github.com/mek-khondakar/emergency-directory-demo) |
 | Flower Shop | Responsive storefront coursework | [Open demo](https://mek-khondakar.github.io/flower-shop-website/) | [Repository](https://github.com/mek-khondakar/flower-shop-website) |
