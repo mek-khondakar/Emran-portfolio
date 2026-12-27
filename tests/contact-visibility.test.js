@@ -13,7 +13,18 @@ test("contact details and form are not subject to scroll reveal",()=>{
 test("the sending interaction and native verification fallback remain intact",()=>{
   const markup=read("index.html");
   assert.match(markup,/<form[^>]+id="contactForm"[^>]+method="POST"/);
-  assert.match(markup,/<script src="contact-transition\.js\?v=2"><\/script>/);
+  assert.match(markup,/<script src="contact-transition\.js\?v=4"><\/script>/);
   assert.equal((markup.match(/class="contact-corner corner-(?:start|end)"/g)||[]).length,2);
   assert.match(read("style.css"),/\.contact-form\.is-sending \.contact-fields\s*\{opacity:0/);
+});
+
+test("paper plane floats and three dots cycle only while sending",()=>{
+  const markup=read("index.html"), css=read("style.css"), js=read("contact-transition.js");
+  assert.match(markup, /class="transfer-copy">Sending your message<\/span><span class="transfer-dots" aria-hidden="true"><span>\.<\/span><span>\.<\/span><span>\.<\/span>/);
+  assert.match(css, /\.contact-form\.is-sending:not\(\.is-success\) \.transfer-symbol i\.fa-paper-plane\s*\{[^}]*contact-plane-hover[^}]*infinite/s);
+  assert.match(css, /@keyframes contact-plane-hover\s*\{[^}]*translateY\(0\)[\s\S]*translateY\(-7px\)/);
+  for (const n of [1,2,3]) assert.ok(css.includes("contact-dot-"+n));
+  assert.match(css, /\.contact-form\.is-success \.transfer-dots\s*\{display:none/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)[\s\S]*\.transfer-dots > span\s*\{animation:none!important;opacity:1/);
+  assert.match(js, /querySelector\("\.transfer-copy"\)/);
 });

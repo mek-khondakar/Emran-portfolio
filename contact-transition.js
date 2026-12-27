@@ -53,7 +53,7 @@
     const fields = form.querySelector(".contact-fields");
     const button = form.querySelector('button[type="submit"]');
     const buttonLabel = form.querySelector(".contact-button-label");
-    const transferLabel = form.querySelector(".transfer-label");
+    const transferLabel = form.querySelector(".transfer-copy");
     const transferIcon = form.querySelector(".transfer-symbol i");
     const verification = form.querySelector(".contact-verify");
     // The form's native endpoint stays intact for browsers without JavaScript and
@@ -72,7 +72,7 @@
       }
     }
     function showTransfer(success) {
-      if (transferLabel) transferLabel.textContent = success ? "Message submitted!" : "Sending your message…";
+      if (transferLabel) transferLabel.textContent = success ? "Message submitted!" : "Sending your message";
       if (transferIcon) {
         transferIcon.classList.toggle("fa-paper-plane", !success);
         transferIcon.classList.toggle("fa-check", success);

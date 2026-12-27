@@ -16,7 +16,7 @@ function fixture({ reduced = false, noStorage = false, request } = {}) {
   });
   const fields=node(), button=node(), status=node(), label=node(), transfer=node(), icon=node(), verification=node();
   const values={name:"Visitor",email:"visitor@example.com",_subject:"Test",message:"Keep me",_honey:"",_next:"https://example.com/thanks",_url:"https://example.com/#contact"};
-  const nodes={".contact-status":status,".contact-fields":fields,'button[type="submit"]':button,".contact-button-label":label,".transfer-label":transfer,".transfer-symbol i":icon,".contact-verify":verification};
+  const nodes={".contact-status":status,".contact-fields":fields,'button[type="submit"]':button,".contact-button-label":label,".transfer-copy":transfer,".transfer-symbol i":icon,".contact-verify":verification};
   function evt(){return {defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};}
   const form={action:"https://formsubmit.co/example@example.com",classList:classes,querySelector:s=>nodes[s],
     addEventListener(k,v){handlers[k]=v;},removeEventListener(k){delete handlers[k];},
@@ -45,6 +45,7 @@ test("transfer animation waits for explicit server acceptance and submits just o
   const {e,done}=f.submit();
   assert.equal(e.defaultPrevented,true);
   assert.ok(f.classes.contains("is-sending"));
+  assert.equal(f.transfer.textContent,"Sending your message");
   assert.equal(f.fields.inert,true);
   assert.equal(f.button.disabled,true);
   assert.equal(f.fetches.length,1);

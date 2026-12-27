@@ -1003,3 +1003,28 @@ body.light .confirmation-seal::after {border-color:#177348;}
   .contact-form.is-sending .transfer-symbol {opacity:1;transform:translate(-50%,-50%);}
   .contact-form.is-sending .transfer-label {opacity:1;transform:none;}
 }
+
+
+/* The joined corners stay fixed while the paper plane gently floats.
+   Dot widths stay reserved so the sending label never jumps. */
+.transfer-dots {display:inline-flex;white-space:nowrap;vertical-align:baseline;}
+.transfer-dots > span {display:inline-block;opacity:0;}
+.contact-form.is-sending:not(.is-success) .transfer-symbol i.fa-paper-plane {
+  animation:contact-plane-hover 2.8s .68s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes contact-plane-hover {
+  0%,100% {transform:translateY(0) rotate(0);}
+  50% {transform:translateY(-7px) rotate(-4deg);}
+}
+.contact-form.is-sending:not(.is-success) .transfer-dots > span:nth-child(1){animation:contact-dot-1 2.4s steps(1,end) infinite;}
+.contact-form.is-sending:not(.is-success) .transfer-dots > span:nth-child(2){animation:contact-dot-2 2.4s steps(1,end) infinite;}
+.contact-form.is-sending:not(.is-success) .transfer-dots > span:nth-child(3){animation:contact-dot-3 2.4s steps(1,end) infinite;}
+@keyframes contact-dot-1 {0%,100%{opacity:0;}12%{opacity:1;}88%{opacity:0;}}
+@keyframes contact-dot-2 {0%,100%{opacity:0;}28%{opacity:1;}72%{opacity:0;}}
+@keyframes contact-dot-3 {0%,100%{opacity:0;}44%{opacity:1;}58%{opacity:0;}}
+.contact-form.is-success .transfer-dots {display:none;}
+@media(prefers-reduced-motion:reduce){
+  .contact-form.is-sending:not(.is-success) .transfer-symbol i.fa-paper-plane {animation:none!important;transform:none;}
+  .contact-form.is-sending:not(.is-success) .transfer-dots > span {animation:none!important;opacity:1;}
+}
