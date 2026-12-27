@@ -975,3 +975,10 @@ body.light .contact-corner::after {background:linear-gradient(140deg,#fff8e9,#eb
     animation:none!important;transition:none!important;
   }
 }
+
+/* Contact is a critical interaction: never leave it hidden by a scroll reveal. */
+#contact .contact-info-panel,#contact .contact-form {
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+}

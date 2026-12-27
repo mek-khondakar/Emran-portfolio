@@ -37,8 +37,8 @@ sr.reveal(".about-copy", { origin: revealOrigin("right") });
 sr.reveal(".skill-group", { interval: 120 });
 sr.reveal(".timeline-item", { interval: 150, origin: revealOrigin("left") });
 sr.reveal(".testimonial-card", { interval: 150 });
-sr.reveal(".contact-info-panel", { origin: revealOrigin("left") });
-sr.reveal(".contact-form", { origin: revealOrigin("right") });
+// Keep the contact details and form visible immediately, including direct #contact visits.
+// The form has its own submit animation; do not register it with ScrollReveal.
 }
 
 /* ---------- footer year ---------- */
