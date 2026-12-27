@@ -43,7 +43,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=glass-1">
+<link rel="stylesheet" href="style.css?v=nav-glow-1">
 </head>
 <body>
 
@@ -55,12 +55,13 @@
     </a>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="nav-link active-link"><span class="idx"></span>Home</a></li>
+      <li><a href="#home" class="nav-link active-link" aria-current="location"><span class="idx"></span>Home</a></li>
       <li><a href="#about" class="nav-link"><span class="idx"></span>About</a></li>
       <li><a href="#skills" class="nav-link"><span class="idx"></span>Skills</a></li>
       <li><a href="#experience" class="nav-link"><span class="idx"></span>Experience</a></li>
       <li><a href="#projects" class="nav-link"><span class="idx"></span>Projects</a></li>
       <li><a href="#contact" class="nav-link"><span class="idx"></span>Contact</a></li>
+      <li class="nav-indicator" aria-hidden="true" role="presentation"></li>
     </ul>
 
     <div class="nav-tools">
@@ -495,7 +496,8 @@ goals."
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.min.js"></script>
 <script src="ui-interactions.js?v=1"></script>
-<script src="script.js?v=glass-1"></script>
+<script src="script.js?v=nav-glow-1"></script>
+<script src="nav-indicator.js?v=1"></script>
 <script src="project-disclosure.js?v=2"></script>
 </body>
 </html>

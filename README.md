@@ -45,7 +45,9 @@ Portraits retain their original framing, with the hero code panel below the port
 
 The theme switch uses a glass-style sliding indicator with animated sun and moon icons. Primary action buttons use subtle animated icon capsules. The controls preserve keyboard operation and respect the system reduced-motion preference.
 
-Run `node --test tests/*.test.js` to check project disclosure and interaction behavior.
+The top navigation uses a single elastic, glowing current-section highlight that follows tab activation and scrolling, preserves the mobile menu, and respects reduced motion.
+
+Run `node --test tests/*.test.js` to check project disclosure, interaction behavior and navigation animation geometry.
 
 ## Technology
 

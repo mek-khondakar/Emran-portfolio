@@ -799,3 +799,36 @@ body.light .theme-sun {opacity:1;transform:rotate(0) scale(1);}
   .theme-toggle:active .theme-orb,.glass-action:active .action-orb,.menu-btn:active .action-orb,
   .glass-action:hover,.project-links a:active i {transform:none;}
 }
+
+/* ============ MEK ELASTIC NAVIGATION HIGHLIGHT ============ */
+/* A single moving light, scaled to the existing text-only menu. */
+.nav-links {isolation:isolate;}
+@media(min-width:901px){.nav-links{position:relative;}}
+.nav-indicator {
+  position:absolute;left:0;top:0;z-index:0;
+  width:0;height:0;opacity:0;border-radius:999px;
+  pointer-events:none;
+  background:linear-gradient(150deg,rgba(242,169,59,.13),rgba(82,56,108,.21));
+  border:1px solid rgba(255,218,148,.72);
+  box-shadow:inset 0 0 8px rgba(242,169,59,.16),0 0 9px rgba(242,169,59,.28),0 0 20px rgba(242,169,59,.1);
+}
+.nav-links.nav-enhanced .nav-indicator {opacity:1;}
+.nav-links.nav-enhanced .nav-link {position:relative;z-index:1;background:transparent;transition:color .24s ease,text-shadow .24s ease;}
+.nav-links.nav-enhanced .nav-link.active-link {
+  color:#ffe8b4;text-shadow:0 0 10px rgba(242,169,59,.34);
+}
+.nav-links.nav-enhanced .nav-link:hover:not(.active-link) {color:var(--text);background:rgba(242,169,59,.055);}
+body.light .nav-indicator {
+  background:linear-gradient(150deg,rgba(201,122,43,.12),rgba(244,221,181,.38));
+  border-color:rgba(166,88,24,.68);
+  box-shadow:inset 0 0 6px rgba(201,122,43,.09),0 0 8px rgba(201,122,43,.19);
+}
+body.light .nav-links.nav-enhanced .nav-link.active-link {color:#8b4716;text-shadow:none;}
+.nav-link:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+@media(max-width:900px){
+  /* Keep the existing vertical mobile disclosure and full-width touch targets. */
+  .nav-links.nav-enhanced .nav-link {min-height:38px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-links.nav-enhanced .nav-link,.nav-indicator{transition:none!important;animation:none!important;}
+}

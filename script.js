@@ -41,23 +41,6 @@ sr.reveal(".contact-info-panel", { origin: revealOrigin("left") });
 sr.reveal(".contact-form", { origin: revealOrigin("right") });
 }
 
-/* ---------- active nav link on scroll ---------- */
-const sections = document.querySelectorAll("main section[id]");
-window.addEventListener("scroll", () => {
-  const scrollY = window.scrollY;
-  sections.forEach((sec) => {
-    const top = sec.offsetTop - 120;
-    const height = sec.offsetHeight;
-    const id = sec.getAttribute("id");
-    const link = document.querySelector(`.nav-link[href="#${id}"]`);
-    if (!link) return;
-    if (scrollY > top && scrollY <= top + height) {
-      document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active-link"));
-      link.classList.add("active-link");
-    }
-  });
-});
-
 /* ---------- footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
 
