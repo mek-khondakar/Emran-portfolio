@@ -43,7 +43,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=contact-ajax-1">
+<link rel="stylesheet" href="style.css?v=contact-otp-1">
 </head>
 <body>
 
@@ -456,10 +456,7 @@ goals."
       </div>
     </div>
 
-    <form class="contact-form angular-panel" id="contactForm" action="https://formsubmit.co/mek.emran20@gmail.com" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_next" value="https://mek-khondakar.github.io/Emran-portfolio/contact-success.html">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_url" value="https://mek-khondakar.github.io/Emran-portfolio/#contact">
+    <form class="contact-form angular-panel" id="contactForm" method="POST" accept-charset="UTF-8">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <span class="contact-corner corner-start" aria-hidden="true"></span>
       <span class="contact-corner corner-end" aria-hidden="true"></span>
@@ -468,10 +465,21 @@ goals."
         <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="120" required>
         <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required>
       </div>
+      <div class="otp-panel">
+        <div class="otp-head">
+          <span class="otp-heading"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verify your email</span>
+          <button type="button" class="btn btn-outline otp-request" disabled>Get email code</button>
+        </div>
+        <div class="otp-code-row" hidden>
+          <label for="contactOtp">Verification code</label>
+          <input id="contactOtp" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" pattern="[0-9]{6}" maxlength="6">
+        </div>
+        <p class="otp-status" role="status" aria-live="polite"></p>
+      </div>
       <input type="text" name="_subject" placeholder="Subject" aria-label="Subject" maxlength="150" required>
       <textarea name="message" placeholder="Tell me about your project..." aria-label="Your message" maxlength="5000" required></textarea>
-      <p style="font-size:13px;color:var(--text-dim);line-height:1.55">Your message is submitted via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FormSubmit</a> (which may retain submissions for up to 30 days). Please avoid sharing sensitive information. If a spam check is required, you can continue with verification.</p>
-      <button type="submit" class="btn btn-solid glass-action"><span class="contact-button-label">Send Message</span> <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></button>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.55">A one-time code verifies that you can access the email you enter. Google Apps Script sends the code and forwards the verified message. Please avoid sharing sensitive information.</p>
+      <button type="submit" class="btn btn-solid glass-action" disabled><span class="contact-button-label">Send Message</span> <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></button>
       <p style="font-size:13px;color:var(--text-dim)">Having trouble? <a href="mailto:mek.emran20@gmail.com" style="text-decoration:underline;color:var(--accent)">Email me directly</a>.</p>
       </div>
       <div class="contact-transfer" aria-hidden="true">
@@ -480,7 +488,7 @@ goals."
         <span class="transfer-label">Sending your message…</span>
       </div>
       <p class="contact-status" role="status" aria-live="polite"></p>
-      <button type="button" class="btn btn-outline contact-verify" hidden>Continue with verification</button>
+      <noscript><p>Please enable JavaScript to verify your email, or use Email me directly.</p></noscript>
     </form>
   </div>
 </section>
@@ -510,6 +518,7 @@ goals."
 <script src="script.js?v=contact-visible-1"></script>
 <script src="nav-indicator.js?v=1"></script>
 <script src="project-disclosure.js?v=2"></script>
-<script src="contact-transition.js?v=2"></script>
+<script src="contact-otp-config.js?v=1"></script>
+<script src="contact-transition.js?v=3"></script>
 </body>
 </html>

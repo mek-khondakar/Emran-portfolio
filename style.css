@@ -1003,3 +1003,19 @@ body.light .confirmation-seal::after {border-color:#177348;}
   .contact-form.is-sending .transfer-symbol {opacity:1;transform:translate(-50%,-50%);}
   .contact-form.is-sending .transfer-label {opacity:1;transform:none;}
 }
+
+/* Email verification fits the existing glass contact card. */
+.otp-panel{border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--bg-alt-2) 52%,transparent);}
+.otp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.otp-heading{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;}
+.otp-heading i{color:var(--accent);}
+.contact-form .otp-request{padding:9px 14px;font-size:13px;min-height:40px;white-space:normal;}
+.otp-request:disabled,.contact-form button:disabled{opacity:.58;cursor:not-allowed;}
+.otp-code-row{display:flex;flex-direction:column;gap:6px;}
+.otp-code-row[hidden]{display:none!important;}
+.otp-code-row label{font-size:13px;color:var(--text-dim);}
+.otp-code-row input{font-family:"IBM Plex Mono",monospace;letter-spacing:.25em;max-width:185px;}
+.otp-status:empty{display:none;}
+.otp-status{font-size:13px;line-height:1.5;color:var(--text-dim);}
+.otp-status.is-error{color:#ffb0b0;}
+body.light .otp-status.is-error{color:#9b2929;}
