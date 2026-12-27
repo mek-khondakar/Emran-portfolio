@@ -44,4 +44,4 @@ sr.reveal(".testimonial-card", { interval: 150 });
 /* ---------- footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Contact form uses a native POST to FormSubmit; no mailto interception. */
+/* Contact form submission and animation are handled in contact-transition.js. */

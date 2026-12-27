@@ -982,3 +982,24 @@ body.light .contact-corner::after {background:linear-gradient(140deg,#fff8e9,#eb
   visibility:visible!important;
   transform:none!important;
 }
+
+/* Show genuine delivery-service errors without losing the visitor's message. */
+.contact-status.is-error {
+  position:relative;z-index:1;width:auto;height:auto;margin:12px 0 0;
+  padding:11px 12px;clip:auto;white-space:normal;overflow:visible;
+  border:1px solid rgba(235,118,118,.45);border-radius:10px;
+  background:rgba(235,118,118,.08);color:#ffb0b0;line-height:1.5;
+}
+body.light .contact-status.is-error {color:#9b2929;background:#fff1f1;border-color:#e5b6b6;}
+.contact-verify[hidden]{display:none!important;}
+.contact-verify:not([hidden]){position:relative;z-index:1;align-self:flex-start;margin-top:10px;}
+.contact-form.is-success .transfer-symbol {color:#74e5ad;filter:drop-shadow(0 0 7px #59d79b);}
+.contact-form.is-success .transfer-label {color:#74e5ad;}
+body.light .contact-form.is-success .transfer-symbol,body.light .contact-form.is-success .transfer-label {color:#177348;}
+.contact-form.is-success .transfer-ring {border-color:#74e5ad;}
+.confirmation-seal::after {border-color:#63cc95;}
+body.light .confirmation-seal::after {border-color:#177348;}
+@media(prefers-reduced-motion:reduce){
+  .contact-form.is-sending .transfer-symbol {opacity:1;transform:translate(-50%,-50%);}
+  .contact-form.is-sending .transfer-label {opacity:1;transform:none;}
+}

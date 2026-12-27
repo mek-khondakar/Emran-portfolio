@@ -43,7 +43,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=contact-visible-1">
+<link rel="stylesheet" href="style.css?v=contact-ajax-1">
 </head>
 <body>
 
@@ -470,8 +470,8 @@ goals."
       </div>
       <input type="text" name="_subject" placeholder="Subject" aria-label="Subject" maxlength="150" required>
       <textarea name="message" placeholder="Tell me about your project..." aria-label="Your message" maxlength="5000" required></textarea>
-      <p style="font-size:13px;color:var(--text-dim);line-height:1.55">Your message is submitted via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FormSubmit</a> (which may retain submissions for up to 30 days). Please avoid sharing sensitive information. A spam check may appear before submission.</p>
-      <button type="submit" class="btn btn-solid glass-action">Send Message <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></button>
+      <p style="font-size:13px;color:var(--text-dim);line-height:1.55">Your message is submitted via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FormSubmit</a> (which may retain submissions for up to 30 days). Please avoid sharing sensitive information. If a spam check is required, you can continue with verification.</p>
+      <button type="submit" class="btn btn-solid glass-action"><span class="contact-button-label">Send Message</span> <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></button>
       <p style="font-size:13px;color:var(--text-dim)">Having trouble? <a href="mailto:mek.emran20@gmail.com" style="text-decoration:underline;color:var(--accent)">Email me directly</a>.</p>
       </div>
       <div class="contact-transfer" aria-hidden="true">
@@ -480,6 +480,7 @@ goals."
         <span class="transfer-label">Sending your message…</span>
       </div>
       <p class="contact-status" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-outline contact-verify" hidden>Continue with verification</button>
     </form>
   </div>
 </section>
@@ -509,6 +510,6 @@ goals."
 <script src="script.js?v=contact-visible-1"></script>
 <script src="nav-indicator.js?v=1"></script>
 <script src="project-disclosure.js?v=2"></script>
-<script src="contact-transition.js?v=1"></script>
+<script src="contact-transition.js?v=2"></script>
 </body>
 </html>
