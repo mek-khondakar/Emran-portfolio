@@ -47,7 +47,7 @@ The theme switch uses a glass-style sliding indicator with animated sun and moon
 
 The top navigation uses a single elastic, glowing current-section highlight that follows tab activation and scrolling, preserves the mobile menu, and respects reduced motion.
 
-Run `node --test tests/*.test.js` to check project disclosure, interaction behavior and navigation animation geometry.
+Run `node --test tests/*.test.js` to check project disclosure, interaction behavior, navigation animation geometry and contact submission flow.
 
 ## Technology
 
@@ -55,4 +55,4 @@ HTML, CSS, JavaScript, browser LocalStorage and GitHub Pages.
 
 ## Contact
 
-Use the social and professional links listed on the [portfolio contact section](https://mek-khondakar.github.io/Emran-portfolio/#contact), or submit the contact form. It uses a native HTTPS POST to FormSubmit with spam protection enabled, the visitor's email for Reply-To, and their subject as the email subject. The confirmation page does not prove inbox delivery. The mailbox owner must activate the endpoint using the first confirmation email and verify receipt of a subsequent test submission. FormSubmit may retain submitted messages for up to 30 days; see its [documentation](https://formsubmit.co/documentation).
+Use the social and professional links listed on the [portfolio contact section](https://mek-khondakar.github.io/Emran-portfolio/#contact), or submit the contact form. The contact card uses two diagonal glass corner accents and a brief sending animation. The animated confirmation page also preserves the selected theme. Reduced-motion users submit immediately without animation. It uses a native HTTPS POST to FormSubmit with spam protection enabled, the visitor's email for Reply-To, and their subject as the email subject. The confirmation page does not prove inbox delivery. The mailbox owner must activate the endpoint using the first confirmation email and verify receipt of a subsequent test submission. FormSubmit may retain submitted messages for up to 30 days; see its [documentation](https://formsubmit.co/documentation).

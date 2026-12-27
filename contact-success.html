@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,follow">
 <title>Thank you — Emran Khondakar</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=contact-motion-1">
 <style>
 body{min-height:100vh;display:grid;place-items:center;padding:24px}
-.confirmation{max-width:540px;width:100%;padding:clamp(26px,6vw,48px);background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.confirmation{max-width:540px;width:100%;padding:clamp(30px,6vw,48px);background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
 .confirmation .brand{display:inline-block;margin-bottom:24px}
 .confirmation h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin-bottom:14px}
 .confirmation p{color:var(--text-dim);line-height:1.7;margin-bottom:22px}
@@ -18,12 +18,24 @@ body{min-height:100vh;display:grid;place-items:center;padding:24px}
 </style>
 </head>
 <body>
-<main class="confirmation">
+<script>
+try {
+  if (sessionStorage.getItem("mek-contact-theme") === "light") document.body.classList.add("light");
+  sessionStorage.removeItem("mek-contact-theme");
+} catch (_) {}
+</script>
+<main class="confirmation angular-panel confirmation-enter">
+  <span class="contact-corner corner-start" aria-hidden="true"></span>
+  <span class="contact-corner corner-end" aria-hidden="true"></span>
+  <span class="confirmation-ring" aria-hidden="true"></span>
+  <div class="confirmation-content">
+  <span class="confirmation-seal" aria-hidden="true"></span>
   <a class="brand" href="./"><span class="brand-mark">Emran</span><span class="brand-dot">.</span></a>
   <h1>Thank you for reaching out.</h1>
-  <p>Your contact form has been submitted. I appreciate your message and will get back to you as soon as I can.</p>
+  <p>Your contact form has been submitted. I appreciate your message and will get back to you as soon as I can. This page does not verify inbox delivery.</p>
   <a class="btn btn-solid" href="./#contact">Back to portfolio</a>
   <p class="direct">If you need to follow up, email <a href="mailto:mek.emran20@gmail.com">mek.emran20@gmail.com</a>.</p>
+  </div>
 </main>
 </body>
 </html>

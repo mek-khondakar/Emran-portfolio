@@ -832,3 +832,146 @@ body.light .nav-links.nav-enhanced .nav-link.active-link {color:#8b4716;text-sha
 @media(prefers-reduced-motion:reduce){
   .nav-links.nav-enhanced .nav-link,.nav-indicator{transition:none!important;animation:none!important;}
 }
+
+/* ============ MEK CONTACT GLASS TRANSFER ============ */
+/* An original angular glass panel, using the portfolio's plum/amber colors. */
+.angular-panel {
+  --panel-cut:46px; --corner-size:33px;
+  position:relative;isolation:isolate;
+}
+.contact-fields {
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;gap:16px;min-width:0;
+  transition:opacity .28s ease,transform .34s ease;
+}
+.contact-fields .form-row input {min-width:0;}
+.contact-form .contact-fields .btn {align-self:flex-start;}
+.contact-corner {
+  position:absolute;z-index:3;pointer-events:none;
+  width:var(--corner-size);height:var(--corner-size);
+  border-radius:11px;
+  transition:top .52s cubic-bezier(.22,.8,.24,1),left .52s cubic-bezier(.22,.8,.24,1),transform .52s cubic-bezier(.22,.8,.24,1);
+  filter:drop-shadow(0 0 5px rgba(242,169,59,.22));
+}
+.contact-corner::before,.contact-corner::after {
+  content:"";position:absolute;border-radius:9px;
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+.contact-corner::before {
+  inset:0;background:linear-gradient(145deg,rgba(255,224,164,.88),rgba(242,169,59,.3));
+}
+.contact-corner::after {
+  inset:1px;background:linear-gradient(140deg,#49365f,#24203b 80%);
+}
+body.light .contact-corner::before {background:linear-gradient(145deg,#b6742c,#e7bf84);}
+body.light .contact-corner::after {background:linear-gradient(140deg,#fff8e9,#ebd3ac);}
+.corner-start {top:0;left:0;}
+.corner-end {top:100%;left:100%;transform:translate(-100%,-100%) rotate(180deg);}
+
+@supports(clip-path:polygon(0 0,100% 0,0 100%)){
+  .contact-form.angular-panel,.confirmation.angular-panel {
+    border:0;background:transparent;box-shadow:none;
+  }
+  .angular-panel::before,.angular-panel::after {
+    content:"";position:absolute;pointer-events:none;
+    border-radius:18px;
+    clip-path:polygon(var(--panel-cut) 0,100% 0,100% calc(100% - var(--panel-cut)),calc(100% - var(--panel-cut)) 100%,0 100%,0 var(--panel-cut));
+  }
+  .angular-panel::before {
+    z-index:-2;inset:0;
+    background:linear-gradient(145deg,rgba(242,169,59,.58),rgba(244,239,230,.14) 38%,rgba(242,169,59,.34) 75%,rgba(242,169,59,.68));
+  }
+  .angular-panel::after {
+    z-index:-1;inset:1px;
+    background:radial-gradient(ellipse at 18% 2%,rgba(242,169,59,.085),transparent 46%),radial-gradient(ellipse at 100% 92%,rgba(115,79,156,.14),transparent 50%),var(--bg-alt);
+  }
+  body.light .angular-panel::before {background:linear-gradient(145deg,rgba(166,88,24,.62),rgba(166,88,24,.14) 40%,rgba(166,88,24,.46));}
+  body.light .angular-panel::after {background:radial-gradient(ellipse at 15% 0%,rgba(201,122,43,.08),transparent 48%),var(--bg-alt);}
+}
+
+/* The fields fade, the diagonal pieces meet, then a soft light ring expands. */
+.contact-transfer {
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  opacity:0;visibility:hidden;
+}
+.transfer-ring,.confirmation-ring {
+  position:absolute;left:50%;top:50%;width:78px;height:78px;
+  border:1px solid var(--accent);border-radius:50%;opacity:0;
+  transform:translate(-50%,-50%) scale(.68);
+  box-shadow:0 0 20px color-mix(in srgb,var(--accent) 36%,transparent),inset 0 0 12px color-mix(in srgb,var(--accent) 25%,transparent);
+  pointer-events:none;
+}
+.transfer-symbol {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.65);
+  display:grid;place-items:center;color:var(--text);font-size:16px;opacity:0;
+  filter:drop-shadow(0 0 6px var(--accent));
+}
+.transfer-label {
+  position:absolute;left:12px;right:12px;top:calc(50% + 54px);
+  text-align:center;color:var(--text);font-weight:600;font-size:15px;
+  opacity:0;transform:translateY(8px);
+}
+.contact-form.is-sending .contact-fields {opacity:0;transform:scale(.97);pointer-events:none;}
+.contact-form.is-sending .contact-transfer {visibility:visible;opacity:1;pointer-events:auto;}
+.contact-form.is-sending .corner-start {
+  top:50%;left:50%;transform:translate(-54%,-54%) scale(1.18);
+}
+.contact-form.is-sending .corner-end {
+  top:50%;left:50%;transform:translate(-46%,-46%) rotate(180deg) scale(1.18);
+}
+.contact-form.is-sending .transfer-ring {animation:contact-light-pulse .56s .24s cubic-bezier(.2,.68,.3,1) both;}
+.contact-form.is-sending .transfer-symbol {animation:contact-symbol-in .38s .31s cubic-bezier(.2,.8,.25,1.1) both;}
+.contact-form.is-sending .transfer-label {animation:contact-label-in .28s .31s ease both;}
+@keyframes contact-light-pulse {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.68);}
+  32%{opacity:.83;}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.75);}
+}
+@keyframes contact-symbol-in {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.65);}
+  65%{opacity:1;transform:translate(-50%,-50%) scale(1.12);}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+}
+@keyframes contact-label-in {to{opacity:1;transform:translateY(0);}}
+.contact-status {
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* The confirmation page opens from the joined pieces (no claimed inbox delivery). */
+.confirmation-content {position:relative;z-index:1;}
+.confirmation-seal {
+  position:relative;display:block;width:48px;height:48px;margin:0 0 16px;
+  border-radius:15px;border:1px solid color-mix(in srgb,var(--accent) 68%,transparent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 24%,var(--bg-alt)),var(--bg-alt-2));
+  box-shadow:0 0 14px color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.confirmation-seal::after {
+  content:"";position:absolute;left:15px;top:11px;width:15px;height:23px;
+  border:solid var(--accent);border-width:0 3px 3px 0;transform:rotate(45deg);
+}
+.confirmation-enter .corner-start {animation:corner-open-start .7s cubic-bezier(.22,.8,.24,1) both;}
+.confirmation-enter .corner-end {animation:corner-open-end .7s cubic-bezier(.22,.8,.24,1) both;}
+.confirmation-enter .confirmation-ring {animation:contact-light-pulse .62s ease both;}
+.confirmation-enter .confirmation-content {animation:confirm-content-in .52s .15s cubic-bezier(.2,.78,.24,1) both;}
+@keyframes corner-open-start {
+  0%{top:50%;left:50%;transform:translate(-54%,-54%) scale(1.18);}
+  100%{top:0;left:0;transform:none;}
+}
+@keyframes corner-open-end {
+  0%{top:50%;left:50%;transform:translate(-46%,-46%) rotate(180deg) scale(1.18);}
+  100%{top:100%;left:100%;transform:translate(-100%,-100%) rotate(180deg);}
+}
+@keyframes confirm-content-in {
+  from{opacity:0;transform:translateY(10px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+@media(max-width:600px){
+  .angular-panel{--panel-cut:36px;--corner-size:25px;}
+  .contact-form.angular-panel{padding:24px 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-corner,.contact-fields,.transfer-ring,.transfer-symbol,.transfer-label,.confirmation-enter .contact-corner,.confirmation-ring,.confirmation-content {
+    animation:none!important;transition:none!important;
+  }
+}

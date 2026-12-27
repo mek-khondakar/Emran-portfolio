@@ -43,7 +43,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=nav-glow-1">
+<link rel="stylesheet" href="style.css?v=contact-motion-1">
 </head>
 <body>
 
@@ -456,11 +456,14 @@ goals."
       </div>
     </div>
 
-    <form class="contact-form" id="contactForm" action="https://formsubmit.co/mek.emran20@gmail.com" method="POST" accept-charset="UTF-8">
+    <form class="contact-form angular-panel" id="contactForm" action="https://formsubmit.co/mek.emran20@gmail.com" method="POST" accept-charset="UTF-8">
       <input type="hidden" name="_next" value="https://mek-khondakar.github.io/Emran-portfolio/contact-success.html">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_url" value="https://mek-khondakar.github.io/Emran-portfolio/#contact">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <span class="contact-corner corner-start" aria-hidden="true"></span>
+      <span class="contact-corner corner-end" aria-hidden="true"></span>
+      <div class="contact-fields">
       <div class="form-row">
         <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="120" required>
         <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required>
@@ -470,6 +473,13 @@ goals."
       <p style="font-size:13px;color:var(--text-dim);line-height:1.55">Your message is submitted via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FormSubmit</a> (which may retain submissions for up to 30 days). Please avoid sharing sensitive information. A spam check may appear before submission.</p>
       <button type="submit" class="btn btn-solid glass-action">Send Message <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></button>
       <p style="font-size:13px;color:var(--text-dim)">Having trouble? <a href="mailto:mek.emran20@gmail.com" style="text-decoration:underline;color:var(--accent)">Email me directly</a>.</p>
+      </div>
+      <div class="contact-transfer" aria-hidden="true">
+        <span class="transfer-ring"></span>
+        <span class="transfer-symbol"><i class="fa-solid fa-paper-plane"></i></span>
+        <span class="transfer-label">Sending your message…</span>
+      </div>
+      <p class="contact-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -499,5 +509,6 @@ goals."
 <script src="script.js?v=nav-glow-1"></script>
 <script src="nav-indicator.js?v=1"></script>
 <script src="project-disclosure.js?v=2"></script>
+<script src="contact-transition.js?v=1"></script>
 </body>
 </html>
