@@ -56,7 +56,7 @@
     const codeInput = form.querySelector('[name="otp"]');
     const request = form.querySelector(".otp-request");
     const otpStatus = form.querySelector(".otp-status");
-    const transferLabel = form.querySelector(".transfer-label");
+    const transferLabel = form.querySelector(".transfer-copy");
     const transferIcon = form.querySelector(".transfer-symbol i");
     let state = "idle", challenge = null, generation = 0, countdown = null, disposed = false;
     const endpoint = win.MEK_CONTACT_API;
@@ -117,7 +117,7 @@
       else request.disabled = false;
     }
     function showTransfer(success) {
-      transferLabel.textContent = success ? "Message submitted!" : "Verifying & sending…";
+      transferLabel.textContent = success ? "Message submitted!" : "Verifying & sending";
       transferIcon.classList.toggle("fa-paper-plane", !success);
       transferIcon.classList.toggle("fa-check", success);
       form.classList.toggle("is-success", success);

@@ -3,7 +3,7 @@
  * Deploy as owner, accessible to anyone. Only MailApp send-mail scope is needed.
  * Never put the server secret or OTP in frontend source or logs.
  */
-const CONTACT_OWNER = "mek.emran20@gmail.com";
+const CONTACT_OWNER = "mek.khondakar@gmail.com";
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_COOLDOWN_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
