@@ -1,8 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { getProjectState } = require("../project-disclosure.js");
-test("all seven current projects remain visible",()=>assert.deepEqual(getProjectState(7,false),{hasMore:false,isExpanded:false,visibleCount:7,moreCount:3}));
-test("ten projects remain visible",()=>assert.equal(getProjectState(10,false).visibleCount,10));
+test("four projects do not need a disclosure",()=>assert.deepEqual(getProjectState(4,false),{hasMore:false,isExpanded:false,visibleCount:4,moreCount:0}));
+test("five projects start with four and one more",()=>assert.deepEqual(getProjectState(5,false),{hasMore:true,isExpanded:false,visibleCount:4,moreCount:1}));
+test("nine current projects start with four and five more",()=>assert.deepEqual(getProjectState(9,false),{hasMore:true,isExpanded:false,visibleCount:4,moreCount:5}));
+test("nine projects all appear when expanded",()=>assert.deepEqual(getProjectState(9,true),{hasMore:true,isExpanded:true,visibleCount:9,moreCount:5}));
+test("ten projects start with four visible",()=>assert.equal(getProjectState(10,false).visibleCount,4));
 test("eleven projects start with four and seven more",()=>assert.deepEqual(getProjectState(11,false),{hasMore:true,isExpanded:false,visibleCount:4,moreCount:7}));
 test("expanding a larger collection reveals every project",()=>assert.deepEqual(getProjectState(15,true),{hasMore:true,isExpanded:true,visibleCount:15,moreCount:11}));
 test("collapse returns to four",()=>assert.equal(getProjectState(15,false).visibleCount,4));

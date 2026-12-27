@@ -1,11 +1,10 @@
-/* Progressive enhancement: keep all projects visible until the collection exceeds ten. */
+/* Progressive enhancement: keep the first four projects visible and reveal any additional cards on demand. */
 (function () {
   "use strict";
-  const LIMIT = 10;
   const PREVIEW_COUNT = 4;
 
   function getProjectState(count, expanded) {
-    const hasMore = count > LIMIT;
+    const hasMore = count > PREVIEW_COUNT;
     const isExpanded = hasMore && Boolean(expanded);
     const visibleCount = hasMore && !isExpanded ? PREVIEW_COUNT : count;
     return { hasMore, isExpanded, visibleCount, moreCount: Math.max(0, count - PREVIEW_COUNT) };
