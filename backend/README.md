@@ -2,7 +2,7 @@
 
 This branch is a **staging branch**. Do not merge into the live GitHub Pages branch until a real Apps Script deployment URL has been configured and the end-to-end smoke test passes. The form fails closed if its backend is missing: there is no unverified FormSubmit fallback.
 
-## Deploy using the portfolio owner's Google account (mek.khondakar@gmail.com)
+## Deploy using the portfolio owner's Google account (mek.emran20@gmail.com)
 
 1. Open https://script.google.com/home and create a new standalone project (e.g. **MEK Portfolio Contact OTP**).
 2. Replace the new project's default `Code.gs` with this directory's `Code.gs`. In Project Settings, enable showing the `appsscript.json` manifest. Use the supplied manifest; it requests only the `script.send_mail` OAuth scope, not Gmail inbox access.

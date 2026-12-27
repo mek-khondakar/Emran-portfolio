@@ -36,7 +36,7 @@ test("only verified mailbox holder can send, code is not persisted, replay block
   assert.ok(!JSON.stringify(r).includes(code));
   const result=f.submit(r.challenge,code);
   assert.equal(result.sent,true);assert.equal(f.sent.length,2);
-  assert.equal(f.sent[1].to,"mek.khondakar@gmail.com");
+  assert.equal(f.sent[1].to,"mek.emran20@gmail.com");
   assert.equal(f.sent[1].replyTo,"visitor@example.com");
   assert.match(f.sent[1].subject,/^\[Verified portfolio\]/);
   assert.equal(f.submit(r.challenge,code).ok,false);assert.equal(f.sent.length,2);
