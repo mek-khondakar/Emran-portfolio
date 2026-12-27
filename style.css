@@ -687,3 +687,115 @@ footer{
   .project-card:hover{transform:none;}
   html{scroll-behavior:auto;}
 }
+
+/* ============ MEK GLASS INTERACTIONS ============ */
+/* A compact, original switch tuned to the existing plum and amber palette. */
+.theme-toggle {
+  position:relative; isolation:isolate; flex:none;
+  width:102px; height:44px; padding:0; border-radius:24px;
+  border:1px solid rgba(242,169,59,.27);
+  background:linear-gradient(155deg,#2b2243,#1a152a 66%);
+  color:#f4efe6;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.09),0 4px 11px rgba(9,5,19,.25);
+  transition:border-color .3s ease,box-shadow .3s ease,color .3s ease,background-color .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.theme-toggle:hover {border-color:var(--accent);color:var(--text);}
+body.light .theme-toggle {
+  background:linear-gradient(155deg,#fffdf7,#e9dfce);
+  color:#44354a; border-color:rgba(151,91,30,.34);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.85),0 4px 12px rgba(101,72,40,.12);
+}
+.theme-label {
+  position:absolute; top:50%; transform:translateY(-50%);
+  font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.01em; line-height:1; pointer-events:none;
+  transition:opacity .22s ease,transform .28s ease;
+}
+.theme-label-dark {left:11px;opacity:1;}
+.theme-label-light {right:9px;opacity:0;transform:translate(4px,-50%);}
+body.light .theme-label-dark {opacity:0;transform:translate(-4px,-50%);}
+body.light .theme-label-light {opacity:1;transform:translate(0,-50%);}
+.theme-thumb {
+  position:absolute; z-index:1; top:4px; left:4px;
+  width:34px;height:34px; border-radius:50%;
+  transform:translateX(58px);
+  transition:transform .48s cubic-bezier(.22,.88,.28,1.08);
+  pointer-events:none;
+}
+body.light .theme-thumb {transform:translateX(0);}
+.theme-orb {
+  display:grid;place-items:center;position:relative;
+  width:100%;height:100%;border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(242,169,59,.07) 46%,rgba(19,12,35,.5));
+  border:1px solid rgba(255,232,191,.44);
+  box-shadow:inset 0 1px 5px rgba(255,255,255,.22),0 2px 9px rgba(242,169,59,.29),0 0 0 3px rgba(242,169,59,.07);
+  color:#ffe9b8;
+  transition:box-shadow .35s ease,border-color .35s ease,background-color .35s ease,color .35s ease,transform .18s ease;
+}
+.theme-orb::before,.action-orb::before {
+  content:"";position:absolute; inset:2px 5px auto;height:40%;
+  border-radius:50%;background:linear-gradient(rgba(255,255,255,.23),transparent);
+  pointer-events:none;
+}
+body.light .theme-orb {
+  background:linear-gradient(145deg,#fffdfa,#f6dcae);
+  border-color:rgba(173,114,46,.3);
+  box-shadow:inset 0 1px 5px rgba(255,255,255,.86),0 2px 10px rgba(179,107,35,.24),0 0 0 3px rgba(201,122,43,.08);
+  color:#9b551b;
+}
+.theme-orb i {
+  position:absolute;font-size:16px;line-height:1;
+  transition:opacity .23s ease,transform .38s cubic-bezier(.2,.7,.3,1);
+}
+.theme-moon {opacity:1;transform:rotate(0) scale(1);}
+.theme-sun {opacity:0;transform:rotate(-45deg) scale(.55);}
+body.light .theme-moon {opacity:0;transform:rotate(35deg) scale(.55);}
+body.light .theme-sun {opacity:1;transform:rotate(0) scale(1);}
+
+/* Glass icon capsules on the existing primary actions; keep all labels and links. */
+.glass-action {padding:8px 10px 8px 17px;min-height:46px;gap:10px;}
+.glass-action .action-orb {flex:none;}
+.action-orb {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:29px;height:29px;border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025));
+  border:1px solid color-mix(in srgb,currentColor 24%,transparent);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.22),0 2px 5px rgba(14,8,24,.16);
+  transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.action-orb i {font-size:12px;position:relative;line-height:1;}
+.btn-solid .action-orb {
+  background:linear-gradient(145deg,rgba(255,255,255,.49),rgba(255,255,255,.10));
+  border-color:rgba(97,55,16,.25);
+}
+.glass-action:hover .action-orb,.menu-btn:hover .action-orb {
+  box-shadow:inset 0 1px 4px rgba(255,255,255,.28),0 0 10px color-mix(in srgb,var(--accent) 36%,transparent);
+}
+.theme-toggle:active .theme-orb,.glass-action:active .action-orb,.menu-btn:active .action-orb {transform:scale(.92);}
+.theme-toggle:focus-visible,.glass-action:focus-visible,.menu-btn:focus-visible {
+  outline:2px solid var(--accent);outline-offset:4px;
+}
+.menu-btn .action-orb {width:28px;height:28px;border-color:transparent;box-shadow:none;background:transparent;}
+.menu-btn .action-orb::before {display:none;}
+.project-toggle .action-orb i {transition:transform .38s cubic-bezier(.22,.88,.28,1.08);}
+.project-links a i {transition:transform .2s ease;}
+.project-links a:active i {transform:scale(.86);}
+
+/* Crossfade themed surfaces without changing card sizing or hover animation. */
+#site-header,.project-thumb,.testimonial-card,.skill-group,.fact,.stat-chip,.code-card,.code-card-head,.about-photo-tag,.contact-form {
+  transition:background-color .32s ease,color .32s ease,border-color .32s ease,box-shadow .32s ease;
+}
+@media (min-width:901px) and (max-width:1020px) {
+  .nav-links{gap:4px;}
+  .nav-link{padding-inline:9px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  body,#site-header,.theme-toggle,.theme-label,.theme-thumb,.theme-orb,.theme-orb i,
+  .glass-action,.action-orb,.project-toggle .action-orb i,.project-links a i,
+  .project-card,.project-thumb,.testimonial-card,.skill-group,.fact,.stat-chip,.code-card,.code-card-head,.about-photo-tag,.contact-form {
+    transition:none!important;animation:none!important;
+  }
+  .theme-toggle:active .theme-orb,.glass-action:active .action-orb,.menu-btn:active .action-orb,
+  .glass-action:hover,.project-links a:active i {transform:none;}
+}

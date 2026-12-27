@@ -43,7 +43,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=layout-5">
+<link rel="stylesheet" href="style.css?v=glass-1">
 </head>
 <body>
 
@@ -64,11 +64,18 @@
     </ul>
 
     <div class="nav-tools">
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-        <i class="fa-solid fa-moon"></i>
+      <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-label="Light mode" aria-checked="false">
+        <span class="theme-label theme-label-dark" aria-hidden="true">Dark</span>
+        <span class="theme-label theme-label-light" aria-hidden="true">Light</span>
+        <span class="theme-thumb" aria-hidden="true">
+          <span class="theme-orb">
+            <i class="fa-solid fa-moon theme-moon"></i>
+            <i class="fa-solid fa-sun theme-sun"></i>
+          </span>
+        </span>
       </button>
-      <button id="menuBtn" class="menu-btn" aria-label="Open menu">
-        <i class="fa-solid fa-bars"></i>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+        <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-bars"></i></span>
       </button>
     </div>
   </nav>
@@ -88,8 +95,8 @@ team goals.
 </p>
 
     <div class="hero-actions">
-      <a href="#contact" class="btn btn-solid">Let's talk <i class="fa-solid fa-arrow-right"></i></a>
-      <a href="Emran cv.pdf" class="btn btn-outline">Previous CV <i class="fa-solid fa-download"></i></a>
+      <a href="#contact" class="btn btn-solid glass-action">Let's talk <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>
+      <a href="Emran cv.pdf" class="btn btn-outline glass-action">Previous CV <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-download"></i></span></a>
     </div>
 
     <div class="hero-social">
@@ -174,7 +181,7 @@ goals."
         </div>
       </div>
 
-      <a href="Emran cv.pdf" class="btn btn-outline">Previous CV <i class="fa-solid fa-download"></i></a>
+      <a href="Emran cv.pdf" class="btn btn-outline glass-action">Previous CV <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-download"></i></span></a>
     </div>
   </div>
 </section>
@@ -396,9 +403,9 @@ goals."
     </article>
   </div>
   <div class="project-controls">
-    <button class="btn btn-outline project-toggle" type="button" aria-controls="projectGrid" aria-expanded="false" hidden>
+    <button class="btn btn-outline project-toggle glass-action" type="button" aria-controls="projectGrid" aria-expanded="false" hidden>
       <span class="project-toggle-label">Show more projects</span>
-      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
     </button>
   </div>
 </section>
@@ -460,7 +467,7 @@ goals."
       <input type="text" name="_subject" placeholder="Subject" aria-label="Subject" maxlength="150" required>
       <textarea name="message" placeholder="Tell me about your project..." aria-label="Your message" maxlength="5000" required></textarea>
       <p style="font-size:13px;color:var(--text-dim);line-height:1.55">Your message is submitted via <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FormSubmit</a> (which may retain submissions for up to 30 days). Please avoid sharing sensitive information. A spam check may appear before submission.</p>
-      <button type="submit" class="btn btn-solid">Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      <button type="submit" class="btn btn-solid glass-action">Send Message <span class="action-orb" aria-hidden="true"><i class="fa-solid fa-paper-plane"></i></span></button>
       <p style="font-size:13px;color:var(--text-dim)">Having trouble? <a href="mailto:mek.emran20@gmail.com" style="text-decoration:underline;color:var(--accent)">Email me directly</a>.</p>
     </form>
   </div>
@@ -487,7 +494,8 @@ goals."
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.min.js"></script>
-<script src="script.js?v=layout-3"></script>
+<script src="ui-interactions.js?v=1"></script>
+<script src="script.js?v=glass-1"></script>
 <script src="project-disclosure.js?v=2"></script>
 </body>
 </html>

@@ -1,19 +1,23 @@
 /* ---------- mobile menu ---------- */
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
-menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+function setMenuOpen(open) {
+  navLinks.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  const icon = menuBtn.querySelector("i");
+  icon.classList.toggle("fa-bars", !open);
+  icon.classList.toggle("fa-xmark", open);
+}
+menuBtn.addEventListener("click", () => setMenuOpen(!navLinks.classList.contains("open")));
 navLinks.querySelectorAll("a").forEach(a =>
-  a.addEventListener("click", () => navLinks.classList.remove("open"))
+  a.addEventListener("click", () => setMenuOpen(false))
 );
-
-/* ---------- theme toggle ---------- */
-const themeToggle = document.getElementById("themeToggle");
-const body = document.body;
-themeToggle.addEventListener("click", () => {
-  body.classList.toggle("light");
-  const icon = themeToggle.querySelector("i");
-  icon.classList.toggle("fa-moon");
-  icon.classList.toggle("fa-sun");
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    setMenuOpen(false);
+    menuBtn.focus();
+  }
 });
 
 /* ---------- typed role text ---------- */

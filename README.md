@@ -43,7 +43,9 @@ Clone or download the repository and open `index.html` in a browser, preferably 
 
 Portraits retain their original framing, with the hero code panel below the portrait on phones and tablets. The project grid uses compact cards and adapts from one to four columns. Once there are more than four projects, the first four stay visible and the other cards can be revealed or collapsed with an accessible, animated control. A [responsive layout preview](https://mek-khondakar.github.io/Emran-portfolio/docs/layout-preview.html) includes an isolated 11-card test fixture.
 
-Run `node --test tests/project-disclosure.test.js` to check the disclosure logic.
+The theme switch uses a glass-style sliding indicator with animated sun and moon icons. Primary action buttons use subtle animated icon capsules. The controls preserve keyboard operation and respect the system reduced-motion preference.
+
+Run `node --test tests/*.test.js` to check project disclosure and interaction behavior.
 
 ## Technology
 
