@@ -1,6 +1,6 @@
-# MD. Emran Khondakar — Personal Portfolio
+# MD. Emran Khondakar (mek.emran) — Personal Portfolio
 
-**[Visit my live portfolio](https://mek-khondakar.github.io/Emran-portfolio/)** · [GitHub profile](https://github.com/mek-khondakar)
+**[Visit my mek.emran portfolio](https://mek-khondakar.github.io/Emran-portfolio/)** · [GitHub profile](https://github.com/mek-khondakar)
 
 A personal portfolio presenting my education, skills, web development journey, projects and professional contact links.
 
