@@ -1028,3 +1028,29 @@ body.light .confirmation-seal::after {border-color:#177348;}
   .contact-form.is-sending:not(.is-success) .transfer-symbol i.fa-paper-plane {animation:none!important;transform:none;}
   .contact-form.is-sending:not(.is-success) .transfer-dots > span {animation:none!important;opacity:1;}
 }
+
+/* ============ PORTFOLIO BRAND LOGO ============ */
+#site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+#site-header .brand-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  background: url("brand-ek-favicon.png?v=1") center / contain no-repeat;
+  transition: filter .3s ease;
+}
+body.light #site-header .brand-logo { filter: brightness(.66) saturate(1.1); }
+#site-header .brand-wordmark { display: inline-block; }
+@media (max-width: 600px) {
+  #site-header .brand { gap: 6px; }
+  #site-header .brand-logo { width: 32px; height: 32px; flex-basis: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #site-header .brand-logo { transition: none; }
+}
