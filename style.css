@@ -1069,3 +1069,10 @@ body.light #site-header .brand-logo { filter: brightness(.66) saturate(1.1); }
     scroll-margin-top: 78px;
   }
 }
+
+/* MEK Space install link */
+.project-links a.install-extension-link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--accent);border-radius:10px;padding:7px 11px;color:#24170b;background:var(--accent);font-weight:600;min-height:38px;line-height:1.2;transition:transform .2s,box-shadow .2s;white-space:normal}
+.project-links a.install-extension-link:hover{color:#24170b;border-color:var(--accent);box-shadow:0 5px 15px color-mix(in srgb,var(--accent) 26%,transparent);transform:translateY(-1px)}
+.project-links a.install-extension-link:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.project-links a.install-extension-link{transition:none;transform:none!important}}
+
