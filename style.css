@@ -1054,3 +1054,18 @@ body.light #site-header .brand-logo { filter: brightness(.66) saturate(1.1); }
 @media (prefers-reduced-motion: reduce) {
   #site-header .brand-logo { transition: none; }
 }
+
+/* Compact vertical rhythm for phones, tablets and tall desktop-site viewports.
+   Desktop site mode on a portrait phone can report a 980px+ layout width
+   and very tall CSS viewport. Keep normal landscape desktop layout unchanged. */
+@media (max-width: 900px), (orientation: portrait) {
+  .hero {
+    min-height: 0;
+    padding-top: clamp(104px, 10vw, 118px);
+    padding-bottom: 36px;
+  }
+  .section {
+    padding-block: clamp(38px, 4.5vw, 58px);
+    scroll-margin-top: 78px;
+  }
+}
