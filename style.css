@@ -1042,7 +1042,7 @@ body.light .confirmation-seal::after {border-color:#177348;}
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
-  background: url("brand-ek-favicon.png?v=1") center / contain no-repeat;
+  background: url("brand-ek-hexagon.png?v=2") center / contain no-repeat;
   transition: filter .3s ease;
 }
 body.light #site-header .brand-logo { filter: brightness(.66) saturate(1.1); }
