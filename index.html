@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="mek-page-top">
 <head>
 <meta name="google-site-verification" content="ltkHfpi2QIiVJCCjHf9Dy6q1RVj1v1vCx1kk6RU1cFQ" />
 <meta charset="UTF-8">
@@ -41,6 +41,20 @@
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <link rel="stylesheet" href="style.css?v=mek-install-1">
+<style id="mek-project-footer-styles">
+/* MEK DevHub — developer credit and local back-to-top link */
+.mek-project-top-row{box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;max-width:1200px;width:100%;margin:0 auto;padding:12px clamp(14px,3vw,28px) 14px}
+.mek-project-top-row .mek-project-top{box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid var(--border);border-radius:50%;background:var(--bg-alt);color:var(--accent);font:600 25px/1 system-ui,sans-serif;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.mek-project-top-row .mek-project-top:hover{transform:translateY(-3px);box-shadow:0 5px 15px #0002}
+.mek-project-top-row .mek-project-top:focus-visible,.mek-project-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.mek-project-credit{box-sizing:border-box;display:inline-flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:.3em;max-width:100%;margin-inline-start:auto;font:inherit;font-size:13px;line-height:1.5;text-align:right;overflow-wrap:anywhere}
+.mek-project-credit a{font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.mek-project-credit a:hover{text-decoration-thickness:2px}
+.mek-project-new-footer,.mek-project-credit-row{box-sizing:border-box;max-width:1200px;margin:0 auto;display:flex;justify-content:flex-end;padding:14px clamp(14px,3vw,28px);border-top:1px solid var(--border)}
+
+
+@media(prefers-reduced-motion:reduce){.mek-project-top-row .mek-project-top{transition:none}.mek-project-top-row .mek-project-top:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -515,6 +529,7 @@ goals."
 </main>
 
 <!-- ================= FOOTER ================= -->
+<div class="mek-project-top-row"><a class="mek-project-top" href="#mek-page-top" aria-label="Back to top" title="Back to top">↑</a></div>
 <footer>
   <div class="container footer-grid">
     <a href="#home" class="brand">
@@ -528,6 +543,7 @@ goals."
       <li><a href="#contact">Contact</a></li>
     </ul>
     <p class="footer-copy">&copy; <span id="year"></span> MD. Emran Khondakar. All rights reserved.</p>
+    <span class="mek-project-credit"><span>Developer:</span> <a href="https://mek-khondakar.github.io/Emran-portfolio/">MD Emran Khondakar</a></span>
   </div>
 </footer>
 
