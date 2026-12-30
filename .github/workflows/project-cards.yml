@@ -1,0 +1,19 @@
+name: Portfolio card checks
+on:
+  workflow_dispatch:
+  push:
+    paths: ['portfolio-projects.js','project-disclosure.js','tests/portfolio-projects.cjs','.github/workflows/project-cards.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/portfolio-projects.cjs
+      - name: Check public project feed
+        run: |
+          node -e "fetch('https://raw.githubusercontent.com/mek-khondakar/mek-khondakar/main/profile/portfolio-projects.json').then(async r=>{if(!r.ok || r.headers.get('access-control-allow-origin')!=='*' || !Array.isArray(await r.json())) throw Error('Invalid public feed'); console.log('Feed ready')})"

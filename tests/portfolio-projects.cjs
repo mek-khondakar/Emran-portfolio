@@ -1,0 +1,22 @@
+const fs=require('node:fs')
+const {additions,cardFor}=require('../portfolio-projects.js')
+const {getProjectState}=require('../project-disclosure.js')
+const html=fs.readFileSync('index.html','utf8')
+const links=Array.from(html.split('id="projectGrid"')[1].split('project-controls')[0].matchAll(/https:\/\/github\.com\/mek-khondakar\/[^"/]+/gi),m=>m[0])
+const item={id:"555",name:"New-App",description:"<b>text</b>",languages:["HTML","CSS","JavaScript"],live:"https://example.org"}
+function check(x){if(!x)throw Error('Portfolio check failed')}
+check(links.length>=15)
+check(additions([],links).length===0)
+check(additions([{...item,name:"MEK-SPACE"}],links).length===0)
+const list=additions([item,item,{...item,id:"556",name:"Second",live:"javascript:alert(1)",languages:[],description:null}],links)
+check(list.length===2&&list[0].live==="https://example.org/"&&!list[1].live)
+check(additions([item],links.concat(list[0].code)).length===0)
+check(additions([null,{}, {...item,name:"../escape"}],links).length===0)
+check(getProjectState(15+list.length,false).moreCount===13)
+check(getProjectState(16,false).visibleCount===4&&getProjectState(16,true).visibleCount===16)
+global.document={createElement(tag){return {tag,style:{},children:[],setAttribute(){},append(...a){this.children.push(...a)}}}}
+const card=cardFor(list[0])
+check(card.className==="project-card"&&card.children[1].children[1].textContent===item.description)
+check(card.children[1].children.at(-1).children.length===2)
+check(cardFor(list[1]).children[1].children.at(-1).children.length===1)
+console.log("Card, link, deduplication and disclosure tests passed")
