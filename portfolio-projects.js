@@ -31,8 +31,7 @@
       const description = typeof item.description === "string" ? item.description.trim() : "";
       cards.push({
         title, code, live: liveURL(item.live),
-        description: description.length > 180 ? description.slice(0,177) + "…" :
-          description || (item.fork ? "Public GitHub fork." : "Public GitHub repository."),
+        description: description || (item.fork ? "Public GitHub fork." : "Public GitHub repository."),
         languages: Array.isArray(item.languages) ? item.languages.filter(x => typeof x === "string").slice(0,3) : []
       });
     }
