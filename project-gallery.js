@@ -2,7 +2,7 @@
  * only galleries on-screen load their remaining images and start their timers. */
 (function () {
   "use strict";
-  const INTERVAL = 3000;
+  const INTERVAL = 5000;
   const DURATION = 680;
   const LABELS = {
   "khondakars-shop": [
@@ -121,7 +121,7 @@
     const first = root.querySelector(".project-gallery-slide");
     if (!labels || labels.length !== 5 || !first) return null;
     const title = root.getAttribute("aria-label").replace(/ screenshots$/, "");
-    let index = 0, visible = false, loaded = false, paused = false;
+    let index = 0, visible = false, loaded = false;
     let hovering = false, focused = false, moving = false, timer = 0;
     const slides = [first];
     root.dataset.activeSlide = "1";
@@ -155,11 +155,6 @@
       controls.append(dot);
       dots.push(dot);
     });
-    const pause = document.createElement("button");
-    pause.type = "button";
-    pause.className = "gallery-pause";
-    pause.addEventListener("click", () => { paused = !paused; updateControls(); schedule(); });
-    controls.append(pause);
     root.append(controls);
 
     function hydrate() {
@@ -176,10 +171,6 @@
         slide.setAttribute("aria-hidden", i === index ? "false" : "true");
       });
       dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
-      pause.hidden = motion.matches;
-      pause.dataset.paused = String(paused);
-      pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-      pause.title = paused ? "Play slideshow" : "Pause slideshow";
       root.dataset.activeSlide = String(index + 1);
     }
 
@@ -219,7 +210,7 @@
 
     function schedule() {
       window.clearTimeout(timer);
-      if (!visible || paused || hovering || focused || document.hidden || motion.matches) return;
+      if (!visible || hovering || focused || document.hidden || motion.matches) return;
       timer = window.setTimeout(() => {
         go((index + 1) % slides.length);
         schedule();

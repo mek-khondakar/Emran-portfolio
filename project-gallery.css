@@ -42,24 +42,23 @@
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: 7px;
+  bottom: 5px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 1px;
-  padding: 2px 4px;
+  gap: 0;
+  padding: 0 2px;
   max-width: calc(100% - 12px);
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.08);
   border-radius: 99px;
-  background: rgba(18,16,28,.79);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 3px 12px rgba(0,0,0,.16);
+  background: rgba(18,16,28,.26);
+  backdrop-filter: blur(3px);
 }
 .project-gallery-controls button {
   display: grid;
   place-items: center;
-  width: 23px;
-  height: 25px;
+  width: 16px;
+  height: 18px;
   flex: none;
   padding: 0;
   border: 0;
@@ -73,33 +72,22 @@
 .project-gallery-controls .gallery-dot::before {
   content: "";
   display: block;
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
   border-radius: 99px;
-  background: rgba(255,255,255,.62);
-  transition: width .25s, background-color .25s;
+  background: rgba(255,255,255,.38);
+  transition: width .25s, background-color .25s, opacity .25s;
 }
 .project-gallery-controls .gallery-dot[aria-current="true"]::before {
-  width: 15px;
+  width: 7px;
   background: var(--accent, #f0b04a);
+  opacity: .72;
 }
-.project-gallery-controls .gallery-pause::before {
-  content: "";
-  box-sizing: border-box;
-  width: 8px;
-  height: 10px;
-  border-left: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+.project-gallery-controls .gallery-dot:hover::before,
+.project-gallery-controls .gallery-dot:focus-visible::before {
+  background: #fff;
+  opacity: .9;
 }
-.project-gallery-controls .gallery-pause[data-paused="true"]::before {
-  width: 0;
-  height: 0;
-  border: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 8px solid currentColor;
-}
-.project-gallery-controls button[hidden] { display: none; }
 .project-gallery-controls button:focus-visible,
 .project-gallery-slide:focus-visible { outline: 2px solid #ffc66f; outline-offset: -3px; }
 @media (max-width: 480px) {
