@@ -83,7 +83,22 @@
   width: 15px;
   background: var(--accent, #f0b04a);
 }
-.project-gallery-controls .gallery-pause { font-size: 12px; }
+.project-gallery-controls .gallery-pause::before {
+  content: "";
+  box-sizing: border-box;
+  width: 8px;
+  height: 10px;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+.project-gallery-controls .gallery-pause[data-paused="true"]::before {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
 .project-gallery-controls button[hidden] { display: none; }
 .project-gallery-controls button:focus-visible,
 .project-gallery-slide:focus-visible { outline: 2px solid #ffc66f; outline-offset: -3px; }

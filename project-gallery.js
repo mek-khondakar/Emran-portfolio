@@ -177,7 +177,7 @@
       });
       dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
       pause.hidden = motion.matches;
-      pause.textContent = paused ? "▶" : "Ⅱ";
+      pause.dataset.paused = String(paused);
       pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
       pause.title = paused ? "Play slideshow" : "Pause slideshow";
       root.dataset.activeSlide = String(index + 1);
