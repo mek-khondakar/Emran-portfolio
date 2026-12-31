@@ -1,0 +1,97 @@
+/* Real project screenshots: a responsive, independent slideshow per card. */
+.project-thumb.project-gallery {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 260px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 14px;
+  background: var(--bg-alt-2);
+}
+.project-gallery .project-gallery-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: none;
+}
+.project-gallery .project-gallery-slide.is-active {
+  transform: translateX(0);
+  visibility: visible;
+}
+.project-gallery .project-gallery-slide.is-moving {
+  visibility: visible;
+  transition: transform .68s cubic-bezier(.22,.73,.27,1);
+  will-change: transform;
+}
+.project-gallery .project-gallery-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.project-gallery-controls {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 4px;
+  max-width: calc(100% - 12px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 99px;
+  background: rgba(18,16,28,.79);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 3px 12px rgba(0,0,0,.16);
+}
+.project-gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 25px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+.project-gallery-controls .gallery-dot::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.62);
+  transition: width .25s, background-color .25s;
+}
+.project-gallery-controls .gallery-dot[aria-current="true"]::before {
+  width: 15px;
+  background: var(--accent, #f0b04a);
+}
+.project-gallery-controls .gallery-pause { font-size: 12px; }
+.project-gallery-controls button[hidden] { display: none; }
+.project-gallery-controls button:focus-visible,
+.project-gallery-slide:focus-visible { outline: 2px solid #ffc66f; outline-offset: -3px; }
+@media (max-width: 480px) {
+  .project-thumb.project-gallery { max-height: 230px; }
+  .project-gallery-controls { bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery .project-gallery-slide,
+  .project-gallery-controls .gallery-dot::before { transition: none !important; }
+}
