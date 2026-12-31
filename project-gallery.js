@@ -5,6 +5,7 @@
   const INTERVAL = 5000;
   const DURATION = 680;
   const LABELS = {
+  "mek-orbit": ["Aurora desktop", "Dashboard", "Explore menu", "Window switcher", "Music mode"],
   "khondakars-shop": [
     "Storefront",
     "Product categories",
