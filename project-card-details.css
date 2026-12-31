@@ -22,7 +22,7 @@
   height: 2.6em;
   margin: 0 0 6px;
 }
-.project-card--compact .project-body > p:not(.project-note) {
+.project-card--compact .project-body > p:not(.project-note):not(.project-full-description) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -111,7 +111,7 @@
 }
 @media (max-width: 540px) {
   .project-card--compact .project-body > h3 { height: auto; min-height: 1.3em; }
-  .project-card--compact .project-body > p:not(.project-note) { height: auto; min-height: 1.45em; }
+  .project-card--compact .project-body > p:not(.project-note):not(.project-full-description) { height: auto; min-height: 1.45em; }
 }
 body.project-modal-open { overflow: hidden; padding-right: var(--project-modal-scrollbar,0px); }
 
