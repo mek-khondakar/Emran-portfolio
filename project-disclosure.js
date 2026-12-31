@@ -55,11 +55,22 @@
       }
     });
 
+    function openLinkedProject() {
+      const card = document.getElementById(location.hash.slice(1));
+      if (!card || card.parentElement !== grid || !card.classList.contains("project-card")) return;
+      if (card.hidden) {
+        expanded = true;
+        render();
+      }
+      requestAnimationFrame(() => card.scrollIntoView({block: "center", behavior: "instant"}));
+    }
     render();
+    openLinkedProject();
+    window.addEventListener("hashchange", openLinkedProject);
     // Refresh automatically if more cards are added dynamically.
     const observer = new MutationObserver(() => render());
     observer.observe(grid, { childList: true });
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); window.removeEventListener("hashchange", openLinkedProject); };
   }
 
   if (typeof module === "object" && module.exports) module.exports = { getProjectState, initProjectDisclosure };
