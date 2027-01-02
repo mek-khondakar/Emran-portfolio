@@ -1,8 +1,8 @@
 # MD. Emran Khondakar (mek.emran) — Personal Portfolio
 
-**[Visit my mek.emran portfolio](https://mek-khondakar.github.io/Emran-portfolio/)** · [GitHub profile](https://github.com/mek-khondakar)
+**[Visit my mek.emran portfolio](https://mek-khondakar.github.io/Emran-portfolio/)** · [GitHub profile](https://github.com/mek-khondakar) · [LinkedIn](https://www.linkedin.com/in/mek-emran)
 
-A personal portfolio presenting my education, skills, web development journey, projects and professional contact links.
+I’m MD Emran Khondakar, also known as **mek.emran**, a Computer Science and Engineering student at Uttara University. My [selected projects](https://mek-khondakar.github.io/Emran-portfolio/#projects) include [AI Nexus](https://github.com/mek-khondakar/ai-nexus) for discovering AI tools, [MEK Space](https://github.com/mek-khondakar/mek-space) for organising a Chrome new tab and [Ruhee Pharma](https://github.com/mek-khondakar/ruhee-pharma) for browsing a bilingual product catalogue.
 
 ## Desktop preview
 
